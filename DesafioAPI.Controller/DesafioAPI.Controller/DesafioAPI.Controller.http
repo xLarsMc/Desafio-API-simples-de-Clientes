@@ -1,0 +1,6 @@
+@DesafioAPI.Controller_HostAddress = http://localhost:5105
+
+GET {{DesafioAPI.Controller_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
