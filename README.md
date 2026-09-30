@@ -1,15 +1,34 @@
-O projeto precisa apenas ser clonado e inicializado no visual studio 2022, se possível.
+# Desafio-API-simples-de-Clientes
 
-Tecnologias utilizadas: Microsoft Entity Framework, SQLite, .NET 8, AutoMapper.
-Arquitetura Utilizada: Clean Architecture.
-Princípios SOLID seguidos, focando principalmente no Single Responsability Principle e Open/Closed Principle.
-Arquivos focados no baixo acoplamento, resultando no uso correto e eficiente de interfaces e injeções de dependências.
+Customer CRUD API built as a **time-boxed technical challenge** (delivered within one day) with **.NET 8** and **Clean Architecture**.
 
-Possíveis melhorias (não as fiz por falta de tempo, desafio a ser entregue até o fim do dia):
+## Structure
 
-Adição de ErrorCodes no Objeto Response (refere-se ao result pattern).
-Adição e configuração do docker para melhor rodar o projeto.
-Sepração de injeção de dependência em cada projeto (infrastructure, application, etc).
-State Machine pattern e a validação do objeto sendo responsabilidade de si mesmo (foco em DDD).
-Exceptions Personalizadas.
+| Project | Role |
+|---|---|
+| `DesafioAPI.Domain` | Entities, DTOs, responses and ports |
+| `DesafioAPI.Application` | Services, manager ports and AutoMapper profiles |
+| `DesafioAPI.Infrastructure` | EF Core (SQLite), mappings and repositories |
+| `DesafioAPI.Controller` | ASP.NET Core Web API with Swagger |
 
+SOLID applied throughout (mainly Single Responsibility and Open/Closed), with interfaces and dependency injection for low coupling.
+
+## Stack
+
+.NET 8, ASP.NET Core, Entity Framework Core, SQLite, AutoMapper, Swagger.
+
+## Running
+
+```bash
+dotnet run --project DesafioAPI.Controller/DesafioAPI.Controller
+```
+
+Swagger UI opens at `/swagger`. The SQLite database is created on first run.
+
+## Known limitations (left out because of the deadline)
+
+- Error codes in the response object (result pattern).
+- Docker setup.
+- Dependency injection registration split per project.
+- State machine and self-validating domain objects (DDD).
+- Custom exceptions.
